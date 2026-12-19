@@ -1,0 +1,5 @@
+dataset,thoi_phong_tb,n_img,n_class,n_group,img_per_group,share_in_multi,largest_group,purity,leak_random,leak_group
+mendeley-bacterial-fungal [chỉ ảnh gốc],0.896,1701,8,1478,1.151,0.2169,10,0.9993,0.1822,0.0
+mendeley-bacterial-fungal [gốc + tăng cường],4.329,4670,8,2300,2.03,0.6942,22,0.9996,0.6574,0.0
+mendeley-rice-disease-24k [chỉ ảnh gốc],-1.426,4000,8,3905,1.024,0.0428,5,0.9962,0.0368,0.0
+mendeley-rice-disease-24k [gốc + tăng cường],0.321,4800,8,4286,1.12,0.1675,86,0.9853,0.1442,0.0

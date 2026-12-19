@@ -1,0 +1,9 @@
+dataset,model,ngau_nhien,theo_nhom,thoi_phong_diem,fold_duong
+mendeley-bacterial-fungal [chỉ ảnh gốc],EfficientViT-B0,0.8461,0.8437,0.234,3
+mendeley-bacterial-fungal [chỉ ảnh gốc],MobileNetV4-S,0.6999,0.6844,1.558,4
+mendeley-bacterial-fungal [gốc + tăng cường],EfficientViT-B0,0.974,0.9403,3.366,5
+mendeley-bacterial-fungal [gốc + tăng cường],MobileNetV4-S,0.9117,0.8588,5.292,5
+mendeley-rice-disease-24k [chỉ ảnh gốc],EfficientViT-B0,0.9744,0.9822,-0.786,1
+mendeley-rice-disease-24k [chỉ ảnh gốc],MobileNetV4-S,0.9346,0.9552,-2.066,1
+mendeley-rice-disease-24k [gốc + tăng cường],EfficientViT-B0,0.9624,0.9612,0.126,3
+mendeley-rice-disease-24k [gốc + tăng cường],MobileNetV4-S,0.9262,0.9211,0.516,4

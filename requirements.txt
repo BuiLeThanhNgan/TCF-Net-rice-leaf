@@ -1,0 +1,14 @@
+torch
+torchvision
+timm
+numpy
+pandas
+scikit-learn
+scipy
+opencv-python
+scikit-image
+imagehash
+Pillow
+onnxruntime
+gradio
+matplotlib

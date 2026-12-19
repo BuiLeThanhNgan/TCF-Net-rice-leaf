@@ -1,0 +1,64 @@
+# Nhận dạng bệnh lá lúa trên ảnh suy giảm theo mô hình TCF-Net
+
+Mã nguồn và kết quả của đồ án môn Thị giác máy tính và nhận dạng mẫu, Trường Đại học Công Thương TP.HCM (HUIT).
+
+- Nhóm: Bùi Lê Thanh Ngân (nhóm trưởng), Nguyễn Đức Huy, Nguyễn Thành Long
+- Giảng viên hướng dẫn: TS. Phùng Thế Bảo
+
+## Nội dung chính
+
+- **Đánh giá không rò rỉ:** gom ảnh gần trùng bằng pHash (bất biến với xoay, lật; Hamming ≤ 4), chia 5 fold theo nhóm (StratifiedGroupKFold).
+- **Mô hình đề xuất TCF-MobileNetV4:** MobileNetV4-Conv-Small ghép với đặc trưng thủ công MCLBP + Correlogram, huấn luyện với RobustAug; mô-đun nâng cao ảnh ENH / ENH-lite khi suy luận.
+- **Thí nghiệm đối chứng:** MobileNetV4-S + Dropout và MobileNetV4-S + nhánh nhiễu, 5 seed × 5 fold.
+- **So sánh CNN nhẹ và Transformer nhỏ:** DeiT-Tiny, TinyViT-5M, 5 seed × 5 fold.
+
+## Dữ liệu
+
+Dữ liệu không kèm trong kho này; tải từ nguồn gốc:
+
+| Bộ dữ liệu | Nguồn | Dùng cho |
+| --- | --- | --- |
+| Rice Leaf Disease Image Samples (Sethy) | Mendeley Data, DOI 10.17632/fwcj7stb8r.1 (CC BY 4.0) | Huấn luyện, đánh giá chính |
+| Paddy Doctor | https://paddydoc.github.io/ | Chuyển miền, đo rò rỉ |
+| RiceLeafBD | xem tài liệu tham khảo trong báo cáo | Chuyển miền, đo rò rỉ |
+| Cassava Leaf Disease, Plant Pathology 2020 | Kaggle Competitions | Cây trồng khác |
+
+## Cách chia fold
+
+`splits/sethy_folds_5fold_group.json` là cách chia 5 fold theo nhóm dùng cho mọi thí nghiệm trên bộ Sethy. Mỗi fold gồm ba danh sách chỉ số: huấn luyện, kiểm định, kiểm tra (cỡ tập kiểm tra: 1.149, 1.227, 1.220, 1.229, 1.107 ảnh).
+
+Để có bảng tên file ảnh theo fold:
+
+```
+python splits/make_split_csv.py <thư_mục_bộ_Sethy> sethy_folds.csv
+```
+
+## Notebook
+
+Các notebook chạy trên Kaggle (GPU T4). Đầu ra của notebook chính (`01_main_v5`) được các notebook R2 dùng làm Input.
+
+| Notebook | Nội dung |
+| --- | --- |
+| `01_main_v5_giaidoan1-2` | Phát hiện ảnh gần trùng, chia fold, giai đoạn 1–2: 3 backbone × {gốc, RobustAug, AugMix, TCF-R}, Swin-T, ResNet50, bài báo gốc; độ bền 24 điều kiện; ENH, TENT |
+| `02_cheo_mien_v10` | Chuyển miền Sethy → Paddy Doctor, RiceLeafBD |
+| `R2_A_*`, `R2_A2_*` | ENH thích nghi, chạy lại phương pháp đã công bố, BN-adapt / TENT |
+| `R2_C_TCF_PDC` | TCF-PDC, seed 42–44 |
+| `R2_D_mat_do_ro_ri` | Mật độ gần trùng và mức thổi phồng trên các bộ Mendeley |
+| `R2_E_*`, `R2_E2_*` | Cây sắn, cây táo; đối chứng dropout |
+| `R2_F_*`, `R2_G_*`, `R2_G2_*` | Thí nghiệm đối chứng: nhánh nhiễu, dropout (đủ 5 seed) |
+| `R2_H_*` | Táo, TCF so với dropout, seed 43–46 |
+| `R2_T1_*`, `R2_T2_*`, `R2_T3_*` | DeiT-Tiny, TinyViT-5M, CNN seed 45–46 |
+| `R2_do_tre_CPU` | Đo độ trễ CPU 1 luồng |
+| `demo_gradio` | Demo nhận dạng |
+
+Đầu ra (output) của notebook đã được xóa để gọn; chạy lại trên Kaggle để có kết quả.
+
+## Kết quả
+
+Thư mục `results/` chứa bảng kết quả thô của từng lượt chạy (`runs_*.csv`, mỗi dòng là một cặp seed–fold) và các bảng tổng hợp của notebook chính (`v5_*.csv`). Số liệu trong báo cáo được tính từ các file này.
+
+## Cài đặt
+
+```
+pip install -r requirements.txt
+```
