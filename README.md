@@ -62,3 +62,12 @@ Thư mục `results/` chứa bảng kết quả thô của từng lượt chạy
 ```
 pip install -r requirements.txt
 ```
+
+
+## Thực nghiệm bổ sung (12/2026)
+
+| Nội dung | File | Kết quả |
+|---|---|---|
+| Ablation đặc trưng thủ công: chỉ MCLBP, chỉ Correlogram, cả hai (LinearSVC, 5 fold theo nhóm, 24 điều kiện suy giảm; chạy trên Colab CPU) | `notebooks/DoAn_ablation_MCLBP_Correlogram.ipynb` | `results/ablation_*.csv` (Bảng 4.11e của báo cáo) |
+| Xuất ONNX 5 mô hình (MobileNetV4-S, EfficientViT-B0, phần mạng TCF-MNv4-R, DeiT-Tiny, TinyViT-5M) | `tools/export_onnx.py` | file `.onnx` (không lưu trong repo) |
+| Đo độ trễ trên điện thoại thật bằng trình duyệt | `tools/do_tre_dien_thoai/` | `results/do_tre_dien_thoai.csv` (Bảng 4.14a) |

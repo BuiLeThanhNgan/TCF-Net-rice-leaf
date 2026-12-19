@@ -1,0 +1,184 @@
+<meta charset="utf-8"><title>Đo độ trễ điện thoại</title>
+<meta name="claude:search" content="Công cụ đo thời gian chạy của các mô hình nhận dạng bệnh lá lúa ngay trên điện thoại bằng ONNX Runtime Web. Người dùng bấm một nút, trang tải lần lượt từng mô hình, chạy nhiều lần và cho bảng trung vị, p90 tính bằng mili giây cùng thời gian tính đặc trưng thủ công. Giống một ứng dụng benchmark điện thoại, nền trắng với khối xanh lục và hồng nhạt.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--mut:light-dark(#4d5a53,#a9bdb2);--em:#00a86b;--emk:light-dark(#007a4e,#3fd69c);--pk:light-dark(#ffd6e0,#3a1f28);--line:light-dark(#d9e2dd,#1f3a2d);--card:light-dark(#f4f8f6,#0a2118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header.band{background:var(--em);color:#04140d;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font-weight:800;font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;max-width:62ch;font-size:16px}
+h2{font-size:20px;margin:0 0 10px}
+.dev{background:var(--pk);border-radius:14px;padding:14px 16px;margin-top:-18px;position:relative;color:var(--ink)}
+.dev b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
+label.m{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;cursor:pointer}
+label.m input{width:22px;height:22px;accent-color:var(--em);flex:none}
+label.m small{display:block;color:var(--mut);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,button{font:inherit;font-size:16px;min-height:46px;border-radius:12px}
+select{padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{border:0;padding:0 20px;font-weight:600;cursor:pointer}
+#go{background:#0b0b0b;color:#fff}:root[data-theme=dark] #go{background:#eef6f1;color:#04140d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #go{background:#eef6f1;color:#04140d}}
+#go:disabled{opacity:.5;cursor:default}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible,label.m:focus-within{outline:3px solid var(--emk);outline-offset:2px}
+#st{color:var(--mut);font-size:15px;min-height:1.5em;margin:10px 0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--em);transition:width .2s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+tr.tot td{font-weight:800;background:var(--pk)}
+td.big{font-weight:800;font-size:18px}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)}
+ol{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>Đo độ trễ trên điện thoại</h1>
+<p>Chạy các mô hình của đồ án TCF-Net ngay trên máy này bằng ONNX Runtime Web: ảnh 224×224, batch 1, số thực 32 bit. Mọi phép tính chạy trên chính điện thoại, không gửi gì lên máy chủ.</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="dev" id="dev">Đang đọc thông tin máy…</div>
+
+<h2 style="margin-top:22px">1. Chọn file mô hình</h2>
+<p class="note" style="margin:0 0 8px">Chọn cùng lúc 5 file <b>.onnx</b> đã tải về điện thoại (mnv4s, effvit_b0, tcf_mnv4, deit_tiny, tinyvit_5m). Có thể chọn ít hơn.</p>
+<label class="m" for="fi" style="flex-direction:column;align-items:flex-start;font-weight:600">Chọn file .onnx<input type="file" id="fi" multiple style="font-size:16px;width:100%"></label>
+<div class="grid" id="list"></div>
+<div class="row">
+<label for="runs">Số lần đo</label>
+<select id="runs"><option value="30">30</option><option value="50" selected>50</option><option value="100">100</option></select>
+<button id="go">Bắt đầu đo</button>
+</div>
+<p id="st">Chưa chọn file nào.</p>
+<div class="bar"><i id="pb"></i></div>
+
+<h2 style="margin-top:24px">2. Kết quả</h2>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Thành phần</th><th>Dung lượng</th><th>Trung vị (ms)</th><th>p90 (ms)</th><th>Nhanh nhất</th></tr></thead><tbody id="rs"><tr><td>Chưa đo</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p class="note">Trung vị bỏ qua 10 lần chạy khởi động. Dòng "TCF-MNv4-R cả quy trình" = phần mạng + đặc trưng thủ công tính bằng JavaScript (bản viết lại cho kết quả trùng khớp với bản Python của đồ án).</p>
+
+<h2 style="margin-top:20px">3. Gửi kết quả</h2>
+<textarea id="csv" readonly placeholder="Bảng CSV xuất hiện ở đây sau khi đo"></textarea>
+<div class="row" style="margin-top:8px"><button class="sec" id="cp">Sao chép CSV</button><span class="note" id="cpm"></span></div>
+<p class="note">Sao chép rồi dán vào Zalo nhóm, hoặc chụp màn hình bảng trên. Ghi kèm tên điện thoại.</p>
+
+<h2 style="margin-top:20px">Để số liệu đáng tin</h2>
+<ol>
+<li>Sạc pin trên 50%, tắt chế độ tiết kiệm pin, đóng ứng dụng khác.</li>
+<li>Giữ màn hình sáng và để trang này ở phía trước trong lúc đo.</li>
+<li>Đo 2 lần, lấy lần sau (lần đầu máy còn đang tải và làm nóng).</li>
+<li>Trình duyệt chạy chậm hơn ứng dụng native, nên số đo ở đây là cận trên của độ trễ.</li>
+</ol>
+</div></section>
+
+<script src="ort.wasm.min.js"></script>
+<script src="features.js"></script>
+<script>
+{
+const MODELS = [
+  {k:"mnv4s", n:"MobileNetV4-S", mb:9.9},
+  {k:"effvit_b0", n:"EfficientViT-B0", mb:8.6},
+  {k:"tcf_mnv4", n:"TCF-MNv4-R (phần mạng)", mb:11.9, tcf:true},
+  {k:"deit_tiny", n:"DeiT-Tiny", mb:22.1},
+  {k:"tinyvit_5m", n:"TinyViT-5M", mb:20.6},
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WARM = 10;
+const ua = navigator.userAgent;
+const cores = navigator.hardwareConcurrency || 1;
+const threads = self.crossOriginIsolated ? Math.min(4, cores) : 1;
+const m = ua.match(/Android [\d.]+;\s*([^;)]+)/);
+const devName = m ? m[1].replace(/ Build.*/, "") : (/iPhone|iPad/.test(ua) ? "iPhone/iPad" : "Máy tính");
+const osv = (ua.match(/Android [\d.]+|OS [\d_]+ like Mac/) || ["?"])[0].replace(/_/g, ".");
+$("dev").innerHTML = `<b>Máy:</b> ${esc(devName)} · <b>Hệ điều hành:</b> ${esc(osv)} · <b>Số lõi CPU:</b> ${cores} · <b>Luồng dùng để đo:</b> ${threads}<br><span class="note">Ghi thêm tên đầy đủ và chip của điện thoại (xem trong Cài đặt → Thông tin điện thoại).</span>`;
+
+let picked = [];
+$("fi").addEventListener("change", e => {
+  picked = [...e.target.files].map(f => { const k = f.name.replace(/\.onnx$/i, "").replace(/\s*\(\d+\)$/, ""); const d = MODELS.find(x => x.k === k);
+    return {k, n: d ? d.n : f.name, mb: f.size / 1e6, tcf: d ? !!d.tcf : /tcf/i.test(f.name), file: f, ord: d ? MODELS.indexOf(d) : 99}; })
+    .sort((a, b) => a.ord - b.ord);
+  $("list").innerHTML = picked.map(x => `<label class="m"><input type="checkbox" id="c_${esc(x.k)}" checked><span>${esc(x.n)}<small>${x.mb.toFixed(1)} MB</small></span></label>`).join("");
+  $("st").textContent = picked.length ? `Đã chọn ${picked.length} file. Bấm "Bắt đầu đo".` : "Chưa chọn file nào.";
+});
+
+ort.env.wasm.wasmPaths = new URL("./", location.href).href;
+ort.env.wasm.numThreads = threads;
+
+const stat = a => { const s = [...a].sort((p, q) => p - q), q = f => s[Math.min(s.length - 1, Math.floor(f * s.length))];
+  return {med: q(0.5), p90: q(0.9), min: s[0]}; };
+const pause = () => new Promise(r => setTimeout(r, 0));
+const setP = (f, msg) => { $("pb").style.width = (100 * f).toFixed(0) + "%"; if (msg) $("st").textContent = msg; };
+
+function testImage() {   // ảnh thử 224×224 có vân và mảng màu như lá
+  const im = new Uint8Array(224 * 224 * 3); let s = 7;
+  const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let y = 0; y < 224; y++) for (let x = 0; x < 224; x++) {
+    const i = (y * 224 + x) * 3, v = 40 * Math.sin(x / 9) * Math.cos(y / 13) + 30 * rnd();
+    im[i] = 70 + v; im[i + 1] = 140 + v; im[i + 2] = 60 + v / 2;
+    if ((x - 120) ** 2 + (y - 90) ** 2 < 500) { im[i] = 150 + v; im[i + 1] = 110 + v / 2; im[i + 2] = 40; }
+  }
+  return im;
+}
+
+let rows = [];
+function render() {
+  $("rs").innerHTML = rows.map(r => `<tr class="${r.tot ? "tot" : ""}"><td>${esc(r.n)}</td><td>${r.mb ? r.mb.toFixed(1) + " MB" : "—"}</td><td class="big">${r.med.toFixed(1)}</td><td>${r.p90.toFixed(1)}</td><td>${r.min.toFixed(1)}</td></tr>`).join("") || `<tr><td>Chưa đo</td><td></td><td></td><td></td><td></td></tr>`;
+  const head = `may,${devName},he_dieu_hanh,${osv},so_loi,${cores},luong,${threads},so_lan_do,${$("runs").value},ngay,${new Date().toLocaleDateString("vi-VN")}`;
+  $("csv").value = rows.length ? head + "\nthanh_phan,dung_luong_MB,trung_vi_ms,p90_ms,nhanh_nhat_ms\n" + rows.map(r => `${r.n},${r.mb ? r.mb.toFixed(1) : ""},${r.med.toFixed(2)},${r.p90.toFixed(2)},${r.min.toFixed(2)}`).join("\n") : "";
+}
+
+async function run() {
+  const sel = picked.filter(x => { const c = document.getElementById("c_" + x.k); return c && c.checked; }); if (!sel.length) { $("st").textContent = "Chưa chọn file mô hình nào."; return; }
+  const N = +$("runs").value, steps = sel.length + 1; let done = 0;
+  $("go").disabled = true; rows = []; render();
+  try {
+    let featMed = null;
+    if (sel.some(x => x.tcf)) {
+      setP(0, "Đang đo đặc trưng thủ công (MCLBP + Correlogram)…"); await pause();
+      const im = testImage(), t = [], nf = Math.max(15, Math.round(N / 2));
+      for (let i = 0; i < 3 + nf; i++) { const a = performance.now(); tcfFeatures(im, 224, 224); const d = performance.now() - a; if (i >= 3) t.push(d); if (i % 3 === 0) await pause(); }
+      const s = stat(t); featMed = s; rows.push({n: "Đặc trưng thủ công (JavaScript)", mb: 0, ...s}); render();
+    }
+    done++; setP(done / steps);
+    for (const x of sel) {
+      setP((done + 0.2) / steps, `Đang đọc file ${x.n}…`); await pause();
+      const buf = new Uint8Array(await x.file.arrayBuffer());
+      setP((done + 0.45) / steps, `Đang khởi tạo ${x.n}…`); await pause();
+      const sess = await ort.InferenceSession.create(buf, {executionProviders: ["wasm"], graphOptimizationLevel: "all"});
+      const feeds = {x: new ort.Tensor("float32", Float32Array.from({length: 3 * 224 * 224}, (_, i) => Math.sin(i) * 0.5), [1, 3, 224, 224])};
+      if (sess.inputNames.includes("f")) feeds.f = new ort.Tensor("float32", new Float32Array(1906), [1, 1906]);
+      const t = [];
+      for (let i = 0; i < WARM + N; i++) {
+        const a = performance.now(); await sess.run(feeds); const d = performance.now() - a;
+        if (i >= WARM) t.push(d);
+        if (i % 5 === 0) { setP((done + 0.45 + 0.55 * i / (WARM + N)) / steps, `Đang đo ${x.n}: lần ${i + 1}/${WARM + N}`); await pause(); }
+      }
+      await sess.release();
+      const s = stat(t); rows.push({n: x.n, mb: x.mb, ...s});
+      if (x.tcf && featMed) rows.push({n: "TCF-MNv4-R cả quy trình", mb: x.mb, tot: true, med: s.med + featMed.med, p90: s.p90 + featMed.p90, min: s.min + featMed.min});
+      render(); done++; setP(done / steps);
+    }
+    setP(1, "Xong. Sao chép CSV ở mục 3 hoặc chụp màn hình bảng kết quả.");
+  } catch (e) {
+    $("st").textContent = "Lỗi: " + (e && e.message ? e.message : e) + ". Thử tải lại trang, hoặc bỏ chọn mô hình vừa lỗi.";
+  } finally { $("go").disabled = false; }
+}
+$("go").addEventListener("click", run);
+$("cp").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("csv").value); $("cpm").textContent = "Đã sao chép."; }
+  catch { $("csv").select(); $("cpm").textContent = "Không sao chép tự động được: chữ đã được chọn sẵn, bấm giữ để sao chép."; }
+});
+}
+</script>

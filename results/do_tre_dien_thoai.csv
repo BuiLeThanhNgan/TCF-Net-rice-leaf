@@ -1,0 +1,8 @@
+thanh_phan,dung_luong_MB,iphone15promax_trung_vi_ms,iphone15promax_p90_ms,galaxyA32_trung_vi_ms,galaxyA32_p90_ms
+Đặc trưng thủ công (JavaScript),,27,28,124.8,126.7
+MobileNetV4-S,9.9,13,14,126.8,137.2
+EfficientViT-B0,8.6,10,10,95.4,107.9
+TCF-MNv4-R (phần mạng),11.9,14,14,128.7,138.0
+TCF-MNv4-R cả quy trình,11.9,41,42,253.5,264.7
+DeiT-Tiny,22.1,62,63,634.7,640.9
+TinyViT-5M,20.6,76,77,808.3,822.4
