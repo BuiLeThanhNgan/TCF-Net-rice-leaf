@@ -1,0 +1,9 @@
+torch
+timm>=1.0.15
+gradio>=4.44,<6
+opencv-python-headless
+scikit-image
+numpy
+pandas
+pillow
+py7zr

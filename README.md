@@ -49,7 +49,7 @@ Các notebook chạy trên Kaggle (GPU T4). Đầu ra của notebook chính (`01
 | `R2_H_*` | Táo, TCF so với dropout, seed 43–46 |
 | `R2_T1_*`, `R2_T2_*`, `R2_T3_*` | DeiT-Tiny, TinyViT-5M, CNN seed 45–46 |
 | `R2_do_tre_CPU` | Đo độ trễ CPU 1 luồng |
-| `demo_gradio` | Demo nhận dạng |
+| `demo_gradio` | Demo nhận dạng trên Kaggle (bản cũ, cần GPU và mạng) |
 
 Đầu ra (output) của notebook đã được xóa để gọn; chạy lại trên Kaggle để có kết quả.
 
@@ -71,3 +71,21 @@ pip install -r requirements.txt
 | Ablation đặc trưng thủ công: chỉ MCLBP, chỉ Correlogram, cả hai (LinearSVC, 5 fold theo nhóm, 24 điều kiện suy giảm; chạy trên Colab CPU) | `notebooks/DoAn_ablation_MCLBP_Correlogram.ipynb` | `results/ablation_*.csv` (Bảng 4.11e của báo cáo) |
 | Xuất ONNX 5 mô hình (MobileNetV4-S, EfficientViT-B0, phần mạng TCF-MNv4-R, DeiT-Tiny, TinyViT-5M) | `tools/export_onnx.py` | file `.onnx` (không lưu trong repo) |
 | Đo độ trễ trên điện thoại thật bằng trình duyệt | `tools/do_tre_dien_thoai/` | `results/do_tre_dien_thoai.csv` (Bảng 4.14a) |
+| Demo chạy trên CPU laptop, không cần mạng (EfficientViT-B0 + RobustAug + ENH-lite, TCF-MNv4-lite-R, MobileNetV4-S + RobustAug; checkpoint fold 0, huấn luyện trộn Sethy + Paddy Doctor) | `demo/` | Xem `demo/HUONG_DAN.md` |
+
+## Chạy demo trên máy tính
+
+Demo Gradio chạy hoàn toàn trên CPU, kèm sẵn checkpoint và 4 ảnh mẫu từ tập kiểm tra.
+
+- Windows: cài Python 3.10–3.12, bấm đúp `demo/CHAY_DEMO.bat` (lần đầu tải khoảng 1 GB thư viện).
+- Hệ khác:
+
+```
+cd demo
+python -m venv .venv && . .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements_demo.txt
+python app.py
+```
+
+Trình duyệt mở `http://127.0.0.1:7860`. Mỗi ảnh mất khoảng 15–40 ms trên CPU laptop.
