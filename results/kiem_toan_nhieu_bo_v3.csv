@@ -1,0 +1,7 @@
+bo_du_lieu,so_anh,so_lop,so_cap_cu,so_cap_dung,cap_bi_bo_sot,anh_trong_cap_bo_sot,so_cum_cu,so_cum_dung,cap_bo_sot_khac_nhan,ro_ri_chia_ngau_nhien_cu,ro_ri_chia_ngau_nhien_dung,ro_ri_chia_nhom_cu_do_cach_cu,ro_ri_chia_nhom_cu_do_cach_dung,so_cum_pHash_thuong,ro_ri_chia_pHash_thuong_do_cach_thuong,ro_ri_chia_pHash_thuong_do_cach_dung,XM_cap_nghi,XM_ti_le_cap_dung,XM_cap_xoay_lat,XM_cap_dung_khac_nhan,XM_ngau_nhien_p999,XM_ngau_nhien_vuot095,XM_ro_ri_ngau_nhien,XM_ro_ri_xoay_lat_pHash_thuong,XM_ro_ri_bat_ky_pHash_thuong,XM_ro_ri_bat_ky_nhom_cu,giay
+Sethy (đồ án),5932,4,55117,59322,4573,971,391,341,0,0.9992,1.0,0.0,0.1148,2139,0.0,0.9979,59322,0.8805,45945,0,0.84,0.0,1.0,0.9979,0.9979,0.0674,111
+train_images,5396,10,805,1029,477,651,4791,4658,14,0.1599,0.1863,0.0,0.0882,4658,0.0,0.0,1029,0.1545,0,9,0.734,0.0,0.033,0.0,0.0,0.0085,99
+mendeley-bacterial-fungal [chỉ ảnh gốc],1701,8,340,395,97,121,1478,1456,1,0.1811,0.1958,0.0,0.0552,1458,0.0,0.0024,395,0.5089,2,1,0.707,0.0,0.1317,0.0024,0.0024,0.0177,130
+mendeley-bacterial-fungal [gốc + tăng cường],4670,8,6241,6628,514,454,2300,2215,6,0.6567,0.6784,0.0,0.0715,2843,0.0,0.4635,6628,0.8552,2855,4,0.75,0.0,0.6405,0.4418,0.4418,0.0321,228
+mendeley-rice-disease-24k [chỉ ảnh gốc],4000,8,98,203,128,156,3905,3827,53,0.0363,0.057,0.0,0.0345,3936,0.0,0.033,203,0.2956,19,1,0.935,0.0,0.025,0.0078,0.0078,0.0047,128
+mendeley-rice-disease-24k [gốc + tăng cường],4800,8,694,1470,934,585,4286,4051,683,0.1408,0.1931,0.0,0.1029,4596,0.0,0.1652,1470,0.1789,182,11,0.911,0.0,0.0825,0.0537,0.0537,0.0083,144

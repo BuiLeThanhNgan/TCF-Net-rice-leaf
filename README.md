@@ -7,7 +7,7 @@ Mã nguồn và kết quả của đồ án môn Thị giác máy tính và nh�
 
 ## Nội dung chính
 
-- **Đánh giá không rò rỉ:** gom ảnh gần trùng bằng pHash (bất biến với xoay, lật; Hamming ≤ 4), chia 5 fold theo nhóm (StratifiedGroupKFold).
+- **Đánh giá không rò rỉ:** gom ảnh gần trùng bằng pHash (bất biến với xoay, lật; Hamming ≤ 4), chia 5 fold theo nhóm (StratifiedGroupKFold). Bản v1 còn sót một phần ảnh gần trùng; bản sửa là Sethy-G v2, xem mục "Cách chia fold".
 - **Mô hình đề xuất TCF-MobileNetV4:** MobileNetV4-Conv-Small ghép với đặc trưng thủ công MCLBP + Correlogram, huấn luyện với RobustAug; mô-đun nâng cao ảnh ENH / ENH-lite khi suy luận.
 - **Thí nghiệm đối chứng:** MobileNetV4-S + Dropout và MobileNetV4-S + nhánh nhiễu, 5 seed × 5 fold.
 - **So sánh CNN nhẹ và Transformer nhỏ:** DeiT-Tiny, TinyViT-5M, 5 seed × 5 fold.
@@ -25,12 +25,36 @@ Dữ liệu không kèm trong kho này; tải từ nguồn gốc:
 
 ## Cách chia fold
 
-`splits/sethy_folds_5fold_group.json` là cách chia 5 fold theo nhóm dùng cho mọi thí nghiệm trên bộ Sethy. Mỗi fold gồm ba danh sách chỉ số: huấn luyện, kiểm định, kiểm tra (cỡ tập kiểm tra: 1.149, 1.227, 1.220, 1.229, 1.107 ảnh).
+`splits/sethy_folds_5fold_group.json` là cách chia 5 fold theo nhóm (v1) dùng cho các thí nghiệm chính trên bộ Sethy. Mỗi fold gồm ba danh sách chỉ số: huấn luyện, kiểm định, kiểm tra (cỡ tập kiểm tra: 1.149, 1.227, 1.220, 1.229, 1.107 ảnh).
 
 Để có bảng tên file ảnh theo fold:
 
 ```
 python splits/make_split_csv.py <thư_mục_bộ_Sethy> sethy_folds.csv
+```
+
+### Sethy-G v2: bản sửa ảnh xoay/lật
+
+Gom nhóm bằng pHash thông thường không nhận ra ảnh bị xoay hoặc lật. Sethy-G v2 gom nhóm theo khoảng cách pHash nhỏ nhất qua 8 hướng (4 góc xoay × có/không lật, Hamming ≤ 4), được 341 cụm.
+
+| Cách chia | Bản cùng hướng (% ảnh kiểm tra) | Bản xoay/lật, đã xác minh điểm ảnh (%) | Bất kỳ, theo pHash (%) |
+| --- | --- | --- | --- |
+| Ngẫu nhiên | 88,2 | 100 | 100 |
+| Nhóm, pHash thông thường ≤ 4 | 0,0 | 100 | 100 |
+| v1 (`sethy_folds_5fold_group.json`) | 7,1 | 6,7 | 11,5 |
+| **Sethy-G v2** (`sethy_folds_5fold_group_v2.json`) | 0,0 | 0,0 | 0,0 |
+
+- `splits/sethy_folds_5fold_group_v2.json`: cùng định dạng với v1; `splits/sethy_nhom_v2.csv`: tên ảnh, mã cụm và fold kiểm tra.
+- `tools/kiem_tra_ro_ri_xoay_lat.py <thư_mục_bộ_Sethy>`: kiểm tra lại các cách chia (khoảng 1 phút trên CPU).
+- `notebooks/R3_H_v3_kiem_toan_xoay_lat.ipynb`: kiểm tra cùng lỗi này trên các bộ dữ liệu lúa khác.
+- `results/kiem_toan_*.csv`: bảng kiểm toán. `results/thong_ke_NB_Holm.csv`: kiểm định lại các so sánh mô hình (t-test hiệu chỉnh Nadeau–Bengio, Holm).
+
+Giới hạn: v2 không còn cặp gần trùng ở ngưỡng 4. Ở ngưỡng 6 còn 14–43 ảnh mỗi fold và ở ngưỡng 8 còn 20–82 ảnh mỗi fold. Các kết quả mô hình trong `results/` (trừ khi ghi khác) được tính trên v1.
+
+Để có bảng tên file ảnh theo v2:
+
+```
+python splits/make_split_csv.py <thư_mục_bộ_Sethy> sethy_folds_v2.csv sethy_folds_5fold_group_v2.json
 ```
 
 ## Notebook

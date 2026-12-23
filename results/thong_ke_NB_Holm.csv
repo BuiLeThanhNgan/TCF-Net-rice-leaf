@@ -1,0 +1,73 @@
+so_sanh,chi_so,n,wins,p_wilcoxon,p_NB,p_NB_fold,p_NB_Holm,chenh_diem
+F1 TCF-MNv4 vs MNv4+RA,f1_sach,25,24/25,0.0,0.0013,0.0033,0.0026,4.71
+F1 TCF-MNv4 vs MNv4+RA,mca24,25,25/25,0.0,0.0001,0.0003,0.0003,7.3
+F1 TCF-MNv4 vs MNv4+RA,mca_chua_thay,25,25/25,0.0,0.0003,0.0015,0.0013,7.66
+F1 TCF-MNv4 vs MNv4+RA,ket_hop,25,25/25,0.0,0.0005,0.0,0.0015,16.95
+F1 TCF-MNv4 vs MNv4+RA,ket_hop_enhlite,25,24/25,0.0,0.0013,0.0008,0.0026,13.99
+F2 TCF-MNv4 vs MNv4+dropout,f1_sach,25,16/25,0.0342,0.402,0.0767,1.0,0.92
+F2 TCF-MNv4 vs MNv4+dropout,mca24,25,16/25,0.0119,0.3485,0.0168,1.0,1.37
+F2 TCF-MNv4 vs MNv4+dropout,mca_chua_thay,25,15/25,0.22,0.5101,0.0994,1.0,1.01
+F2 TCF-MNv4 vs MNv4+dropout,ket_hop,25,17/25,0.1035,0.54,0.2685,1.0,3.35
+F2 TCF-MNv4 vs MNv4+dropout,ket_hop_enhlite,25,14/25,0.1135,0.4956,0.1287,1.0,3.17
+F3 TCF-MNv4 vs MNv4+nhánh nhiễu,f1_sach,25,17/25,0.0081,0.3586,0.2794,1.0,0.78
+F3 TCF-MNv4 vs MNv4+nhánh nhiễu,mca24,25,19/25,0.0255,0.462,0.243,1.0,0.89
+F3 TCF-MNv4 vs MNv4+nhánh nhiễu,mca_chua_thay,25,17/25,0.0255,0.4751,0.3217,1.0,0.75
+F3 TCF-MNv4 vs MNv4+nhánh nhiễu,ket_hop,25,10/25,0.751,0.7227,0.5006,1.0,2.18
+F3 TCF-MNv4 vs MNv4+nhánh nhiễu,ket_hop_enhlite,25,17/25,0.0516,0.5497,0.0844,1.0,1.66
+F4 MNv4+dropout vs MNv4+RA,f1_sach,25,25/25,0.0,0.0045,0.0035,0.0211,3.78
+F4 MNv4+dropout vs MNv4+RA,mca24,25,24/25,0.0,0.0042,0.0002,0.0211,5.93
+F4 MNv4+dropout vs MNv4+RA,mca_chua_thay,25,24/25,0.0,0.0045,0.0005,0.0211,6.66
+F4 MNv4+dropout vs MNv4+RA,ket_hop,25,23/25,0.0,0.0281,0.0121,0.0561,13.59
+F4 MNv4+dropout vs MNv4+RA,ket_hop_enhlite,25,23/25,0.0001,0.0363,0.0001,0.0561,10.82
+F5 TCF-DeiT vs DeiT+RA,f1_sach,25,16/25,0.13,0.6031,0.0912,1.0,0.67
+F5 TCF-DeiT vs DeiT+RA,mca24,25,15/25,0.0957,0.5518,0.0097,1.0,0.79
+F5 TCF-DeiT vs DeiT+RA,mca_chua_thay,25,16/25,0.0957,0.5558,0.0046,1.0,0.81
+F5 TCF-DeiT vs DeiT+RA,ket_hop,25,14/25,0.0626,0.4461,0.1365,1.0,2.93
+F5 TCF-DeiT vs DeiT+RA,ket_hop_enhlite,25,21/25,0.0047,0.392,0.0285,1.0,2.83
+F6 TCF-DeiT vs DeiT+dropout,f1_sach,25,15/25,0.447,0.8577,0.5207,1.0,0.17
+F6 TCF-DeiT vs DeiT+dropout,mca24,25,13/25,0.3746,0.7341,0.4701,1.0,0.29
+F6 TCF-DeiT vs DeiT+dropout,mca_chua_thay,25,13/25,0.0693,0.5883,0.3184,1.0,0.46
+F6 TCF-DeiT vs DeiT+dropout,ket_hop,25,15/25,0.1389,0.5755,0.2209,1.0,1.6
+F6 TCF-DeiT vs DeiT+dropout,ket_hop_enhlite,25,15/25,0.1829,0.6236,0.4291,1.0,1.23
+F7 TCF-TinyViT vs TinyViT,f1_sach,25,16/25,0.3666,0.8246,0.5704,1.0,0.25
+F7 TCF-TinyViT vs TinyViT,mca24,25,13/25,0.5424,0.8932,0.8049,1.0,0.14
+F7 TCF-TinyViT vs TinyViT,mca_chua_thay,25,14/25,0.6766,0.9079,0.8215,1.0,0.14
+F7 TCF-TinyViT vs TinyViT,ket_hop,25,10/25,0.925,0.9276,0.8945,1.0,0.29
+F7 TCF-TinyViT vs TinyViT,ket_hop_enhlite,25,15/25,0.5296,0.9051,0.8933,1.0,0.31
+F8 DeiT vs EffViT,f1_sach,25,14/25,0.5249,0.8737,0.871,1.0,0.26
+F8 DeiT vs EffViT,mca24,25,18/25,0.0255,0.4191,0.4055,1.0,1.54
+F8 DeiT vs EffViT,mca_chua_thay,25,17/25,0.0422,0.4589,0.3953,1.0,1.47
+F8 DeiT vs EffViT,ket_hop,25,19/25,0.0056,0.2685,0.2409,1.0,5.28
+F8 DeiT vs EffViT,ket_hop_enhlite,25,20/25,0.0002,0.1572,0.088,0.7858,7.39
+F9 TinyViT vs EffViT,f1_sach,25,18/25,0.1135,0.6245,0.502,1.0,0.58
+F9 TinyViT vs EffViT,mca24,25,16/25,0.0147,0.3556,0.3706,1.0,1.31
+F9 TinyViT vs EffViT,mca_chua_thay,25,14/25,0.6571,0.8543,0.8589,1.0,0.3
+F9 TinyViT vs EffViT,ket_hop,25,19/25,0.0028,0.2868,0.22,1.0,4.41
+F9 TinyViT vs EffViT,ket_hop_enhlite,25,21/25,0.0002,0.1803,0.1726,0.9013,6.17
+F10 EffViT vs MNv4,f1_sach,25,25/25,0.0,0.0011,0.0018,0.0043,4.61
+F10 EffViT vs MNv4,mca24,25,25/25,0.0,0.0,0.0002,0.0002,8.05
+F10 EffViT vs MNv4,mca_chua_thay,25,25/25,0.0,0.0011,0.0013,0.0043,7.29
+F10 EffViT vs MNv4,ket_hop,25,24/25,0.0,0.0013,0.0024,0.0043,18.76
+F10 EffViT vs MNv4,ket_hop_enhlite,25,22/25,0.0,0.0424,0.0004,0.0424,10.01
+ENH-lite trên MNv4,mca24_enhlite,25,25/25,0.0,0.0,0.0,0.0001,3.77
+ENH-lite trên MNv4,ket_hop_enhlite,25,24/25,0.0,0.0073,0.02,0.073,7.87
+ENH-lite trên MNdrop,mca24_enhlite,25,25/25,0.0,0.0021,0.0044,0.0171,2.71
+ENH-lite trên MNdrop,ket_hop_enhlite,25,21/25,0.0001,0.1433,0.0486,1.0,5.09
+ENH-lite trên MNnoise,mca24_enhlite,25,25/25,0.0,0.0046,0.0088,0.0324,2.25
+ENH-lite trên MNnoise,ket_hop_enhlite,25,19/25,0.0004,0.2352,0.1602,1.0,5.43
+ENH-lite trên TCFM,mca24_enhlite,25,25/25,0.0,0.001,0.0053,0.0087,2.21
+ENH-lite trên TCFM,ket_hop_enhlite,25,21/25,0.0002,0.0828,0.1037,0.7452,4.91
+ENH-lite trên Eff,mca24_enhlite,25,22/25,0.0,0.0388,0.0357,0.1165,0.93
+ENH-lite trên Eff,ket_hop_enhlite,25,12/25,0.4512,0.8038,0.7964,1.0,-0.89
+ENH-lite trên DeiT,mca24_enhlite,25,15/25,0.037,0.4254,0.3443,0.6832,0.3
+ENH-lite trên DeiT,ket_hop_enhlite,25,12/25,0.572,0.7042,0.6107,1.0,1.22
+ENH-lite trên DeiTdrop,mca24_enhlite,25,23/25,0.0,0.0156,0.0215,0.0625,0.58
+ENH-lite trên DeiTdrop,ket_hop_enhlite,25,18/25,0.0626,0.4843,0.3373,1.0,1.5
+ENH-lite trên TCFD,mca24_enhlite,25,17/25,0.0119,0.3416,0.3762,0.6832,0.22
+ENH-lite trên TCFD,ket_hop_enhlite,25,16/25,0.0802,0.5741,0.3716,1.0,1.12
+ENH-lite trên Tiny,mca24_enhlite,25,24/25,0.0,0.012,0.0109,0.0599,0.95
+ENH-lite trên Tiny,ket_hop_enhlite,25,16/25,0.2108,0.6828,0.6928,1.0,0.87
+ENH-lite trên TCFT,mca24_enhlite,25,25/25,0.0,0.0048,0.0149,0.0324,1.01
+ENH-lite trên TCFT,ket_hop_enhlite,25,14/25,0.1908,0.614,0.5976,1.0,0.88
+TCF-MNv4+ENH-lite vs MNv4+RA,mca24_enhlite,25,25/25,0.0,0.0,0.0003,,9.52
+TCF-MNv4+ENH-lite vs MNv4+RA,ket_hop_enhlite,25,25/25,0.0,0.0,0.0003,,21.86
