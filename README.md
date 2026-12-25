@@ -1,115 +1,96 @@
 # Nhận dạng bệnh lá lúa trên ảnh suy giảm theo mô hình TCF-Net
 
-Mã nguồn và kết quả của đồ án môn Thị giác máy tính và nhận dạng mẫu, Trường Đại học Công Thương TP.HCM (HUIT).
+Mã nguồn, cách chia dữ liệu và kết quả của đồ án học phần Thị giác máy tính và nhận dạng mẫu, Trường Đại học Công Thương TP.HCM (HUIT).
 
 - Nhóm: Bùi Lê Thanh Ngân (nhóm trưởng), Nguyễn Đức Huy, Nguyễn Thành Long
 - Giảng viên hướng dẫn: TS. Phùng Thế Bảo
-
-## Nội dung chính
-
-- **Đánh giá không rò rỉ:** gom ảnh gần trùng bằng pHash (bất biến với xoay, lật; Hamming ≤ 4), chia 5 fold theo nhóm (StratifiedGroupKFold). Bản v1 còn sót một phần ảnh gần trùng; bản sửa là Sethy-G v2, xem mục "Cách chia fold".
-- **Mô hình đề xuất TCF-MobileNetV4:** MobileNetV4-Conv-Small ghép với đặc trưng thủ công MCLBP + Correlogram, huấn luyện với RobustAug; mô-đun nâng cao ảnh ENH / ENH-lite khi suy luận.
-- **Thí nghiệm đối chứng:** MobileNetV4-S + Dropout và MobileNetV4-S + nhánh nhiễu, 5 seed × 5 fold.
-- **So sánh CNN nhẹ và Transformer nhỏ:** DeiT-Tiny, TinyViT-5M, 5 seed × 5 fold.
+- Bài báo gốc: Alsakar, Sakr & Elmogy (2024), *Scientific Reports* 14, 30601, [doi 10.1038/s41598-024-81143-1](https://doi.org/10.1038/s41598-024-81143-1)
 
 ## Dữ liệu
 
-Dữ liệu không kèm trong kho này; tải từ nguồn gốc:
+Bộ **Rice Leaf Disease Image Samples** (Sethy, 2020), 5.932 ảnh, 4 bệnh, giấy phép CC BY 4.0:
+**https://data.mendeley.com/datasets/fwcj7stb8r/1**
 
-| Bộ dữ liệu | Nguồn | Dùng cho |
-| --- | --- | --- |
-| Rice Leaf Disease Image Samples (Sethy) | Mendeley Data, DOI 10.17632/fwcj7stb8r.1 (CC BY 4.0) | Huấn luyện, đánh giá chính |
-| Paddy Doctor | https://paddydoc.github.io/ | Chuyển miền, đo rò rỉ |
-| RiceLeafBD | xem tài liệu tham khảo trong báo cáo | Chuyển miền, đo rò rỉ |
-| Cassava Leaf Disease, Plant Pathology 2020 | Kaggle Competitions | Cây trồng khác |
+Ảnh gốc tải tại link trên, không chép lại vào kho này. Kho có sẵn mọi thứ để dựng lại đúng dữ liệu thí nghiệm:
 
-## Cách chia fold
-
-`splits/sethy_folds_5fold_group.json` là cách chia 5 fold theo nhóm (v1) dùng cho các thí nghiệm chính trên bộ Sethy. Mỗi fold gồm ba danh sách chỉ số: huấn luyện, kiểm định, kiểm tra (cỡ tập kiểm tra: 1.149, 1.227, 1.220, 1.229, 1.107 ảnh).
-
-Để có bảng tên file ảnh theo fold:
-
-```
-python splits/make_split_csv.py <thư_mục_bộ_Sethy> sethy_folds.csv
-```
-
-### Sethy-G v2: bản sửa ảnh xoay/lật
-
-Gom nhóm bằng pHash thông thường không nhận ra ảnh bị xoay hoặc lật. Sethy-G v2 gom nhóm theo khoảng cách pHash nhỏ nhất qua 8 hướng (4 góc xoay × có/không lật, Hamming ≤ 4), được 341 cụm.
-
-| Cách chia | Bản cùng hướng (% ảnh kiểm tra) | Bản xoay/lật, đã xác minh điểm ảnh (%) | Bất kỳ, theo pHash (%) |
-| --- | --- | --- | --- |
-| Ngẫu nhiên | 88,2 | 100 | 100 |
-| Nhóm, pHash thông thường ≤ 4 | 0,0 | 100 | 100 |
-| v1 (`sethy_folds_5fold_group.json`) | 7,1 | 6,7 | 11,5 |
-| **Sethy-G v2** (`sethy_folds_5fold_group_v2.json`) | 0,0 | 0,0 | 0,0 |
-
-- `splits/sethy_folds_5fold_group_v2.json`: cùng định dạng với v1; `splits/sethy_nhom_v2.csv`: tên ảnh, mã cụm và fold kiểm tra.
-- `tools/kiem_tra_ro_ri_xoay_lat.py <thư_mục_bộ_Sethy>`: kiểm tra lại các cách chia (khoảng 1 phút trên CPU).
-- `notebooks/R3_H_v3_kiem_toan_xoay_lat.ipynb`: kiểm tra cùng lỗi này trên các bộ dữ liệu lúa khác.
-- `results/kiem_toan_*.csv`: bảng kiểm toán. `results/thong_ke_NB_Holm.csv`: kiểm định lại các so sánh mô hình (t-test hiệu chỉnh Nadeau–Bengio, Holm).
-
-Giới hạn: v2 không còn cặp gần trùng ở ngưỡng 4. Ở ngưỡng 6 còn 14–43 ảnh mỗi fold và ở ngưỡng 8 còn 20–82 ảnh mỗi fold. Các kết quả mô hình trong `results/` (trừ khi ghi khác) được tính trên v1.
-
-Để có bảng tên file ảnh theo v2:
-
-```
-python splits/make_split_csv.py <thư_mục_bộ_Sethy> sethy_folds_v2.csv sethy_folds_5fold_group_v2.json
-```
-
-## Notebook
-
-Các notebook chạy trên Kaggle (GPU T4). Đầu ra của notebook chính (`01_main_v5`) được các notebook R2 dùng làm Input.
-
-| Notebook | Nội dung |
+| File | Nội dung |
 | --- | --- |
-| `01_main_v5_giaidoan1-2` | Phát hiện ảnh gần trùng, chia fold, giai đoạn 1–2: 3 backbone × {gốc, RobustAug, AugMix, TCF-R}, Swin-T, ResNet50, bài báo gốc; độ bền 24 điều kiện; ENH, TENT |
-| `02_cheo_mien_v10` | Chuyển miền Sethy → Paddy Doctor, RiceLeafBD |
-| `R2_A_*`, `R2_A2_*` | ENH thích nghi, chạy lại phương pháp đã công bố, BN-adapt / TENT |
-| `R2_C_TCF_PDC` | TCF-PDC, seed 42–44 |
-| `R2_D_mat_do_ro_ri` | Mật độ gần trùng và mức thổi phồng trên các bộ Mendeley |
-| `R2_E_*`, `R2_E2_*` | Cây sắn, cây táo; đối chứng dropout |
-| `R2_F_*`, `R2_G_*`, `R2_G2_*` | Thí nghiệm đối chứng: nhánh nhiễu, dropout (đủ 5 seed) |
-| `R2_H_*` | Táo, TCF so với dropout, seed 43–46 |
-| `R2_T1_*`, `R2_T2_*`, `R2_T3_*` | DeiT-Tiny, TinyViT-5M, CNN seed 45–46 |
-| `R2_do_tre_CPU` | Đo độ trễ CPU 1 luồng |
-| `demo_gradio` | Demo nhận dạng trên Kaggle (bản cũ, cần GPU và mạng) |
+| `splits/sethy_folds_5fold_group_v2.json` | Cách chia chính: 5 fold theo 341 cụm ảnh gần trùng |
+| `splits/sethy_nhom_v2.csv` | Tên ảnh, mã cụm, fold kiểm tra |
+| `splits/sethy_sha256_md5.csv` | Mã SHA-256 và MD5 của từng ảnh; cột `giu_lai` đánh dấu 4.794 ảnh giữ lại và 1.138 bản sao bị loại |
+| `splits/sethy_folds_loai_trung.json` | Cách chia sau khi loại ảnh trùng |
+| `splits/sethy_folds_ngau_nhien.json` | Cách chia ngẫu nhiên như bài báo gốc |
 
-Đầu ra (output) của notebook đã được xóa để gọn; chạy lại trên Kaggle để có kết quả.
+## TCF-Net
 
-## Kết quả
+Mạng MobileNetV4-Conv-Small (1.280 chiều) chạy song song với nhánh đặc trưng kết cấu và màu của bài báo gốc (MCLBP + Color Correlogram, 1.906 chiều, nén còn 256). Hai nhánh được ghép và học chung. Khi huấn luyện, ảnh được làm xấu bằng RobustAug và đặc trưng thủ công được tính lại trên chính ảnh đó. Mô hình có khoảng 2,99 triệu tham số.
 
-Thư mục `results/` chứa bảng kết quả thô của từng lượt chạy (`runs_*.csv`, mỗi dòng là một cặp seed–fold) và các bảng tổng hợp của notebook chính (`v5_*.csv`). Số liệu trong báo cáo được tính từ các file này.
+## Kết quả chính
 
-## Cài đặt
+Accuracy (%), 5 fold. "Nhòe, nhiễu" là trung bình 12 điều kiện: 4 kiểu × 3 mức.
+
+**Cùng cách chia theo cụm.** Các mô hình học sâu chạy 3 seed; mô hình gốc không phụ thuộc seed.
+
+| Mô hình | Ảnh rõ | Nhòe, nhiễu |
+| --- | --- | --- |
+| Bài báo gốc, bản ngắn | 78,9 | 49,8 |
+| Bài báo gốc, bản ngắn + RobustAug | 76,9 | 70,8 |
+| MobileNetV4-S + RobustAug | 90,1 | 85,0 |
+| MobileNetV4-S + RobustAug + dropout | 93,9 | 91,9 |
+| **TCF-Net** | **93,4** | **90,8** |
+
+**Ba cách xử lý dữ liệu.** Bài báo gốc ở đây là bản đầy đủ đặc trưng.
+
+| Cách xử lý | Bài báo gốc: ảnh rõ / nhòe, nhiễu | TCF-Net: ảnh rõ / nhòe, nhiễu |
+| --- | --- | --- |
+| Chia ngẫu nhiên như bài báo | 99,5 / 61,2 | 99,97 / 97,7 |
+| Chia theo cụm (chính) | 82,0 / 53,5 | 93,4 / 90,8 |
+| Loại ảnh trùng, chia theo cụm | 83,1 / 53,5 | 94,3 / 92,2 |
+
+Giới hạn: ảnh suy giảm được tạo bằng phần mềm từ một bộ dữ liệu; TCF-Net chưa tốt hơn MobileNetV4-S có thêm dropout, nên chưa chứng minh được đóng góp riêng của nhánh kết cấu và màu; ảnh rất tối vẫn khó.
+
+## Cấu trúc kho
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `src/` | Mô hình bài báo gốc cài đặt lại (`bai_bao_goc.py`), đặc trưng thủ công, các phép làm xấu ảnh |
+| `notebooks/chinh_thuc/` | Notebook huấn luyện TCF-Net và các mô hình đối chứng |
+| `results/chinh_thuc/` | Kết quả từng lượt, từng điều kiện và quá trình học |
+| `results/chinh_thuc/Bang_ket_qua_chay_thu_TCF_Net.xlsx` | Bảng tổng hợp mọi lần chạy |
+| `splits/` | Các cách chia dữ liệu |
+| `demo_tcf_net/` | Ứng dụng demo chạy trên máy tính, kèm mô hình và ảnh mẫu |
+| `tools/` | Kiểm tra ảnh trùng giữa các tập, xuất ONNX, đo độ trễ trên điện thoại |
+| Các file nằm trực tiếp trong `notebooks/`, `results/` và thư mục `demo/` | Thí nghiệm khảo sát và demo trước đó, phần lớn dùng cách chia cũ (v1); không dùng cho bảng kết quả ở trên |
+
+## Notebook và file kết quả
+
+Các notebook dưới đây nằm trong `notebooks/chinh_thuc/`, riêng `R3_H_v3_*` nằm trong `notebooks/`.
+
+| Notebook | Nội dung | Kết quả trong `results/chinh_thuc/` |
+| --- | --- | --- |
+| `R4_*` | TCF-Net, MobileNetV4-S, đối chứng dropout; seed 42, 43, 44 | `R4_mo_hinh_chinh_*.csv` |
+| `R3_G_*` | So với EfficientViT-B0 và DeiT-Tiny (1 seed) | `R3G_mo_hinh_nhe_*.csv` |
+| `R5_*` | Bản mở rộng TCF-Net v2 và đối chứng học nhất quán | `R5_TCF_v2_*.csv` |
+| `R6_*` | TCF-Net trên cách chia ngẫu nhiên | `R6_chia_ngau_nhien_*.csv` |
+| `R7_*` | TCF-Net sau khi loại ảnh trùng (SHA-256, MD5) | `R7_loai_anh_trung_*.csv` |
+| `R3_H_v3_*` | Kiểm tra ảnh xoay, lật bị trùng giữa các tập | `results/kiem_toan_*.csv` |
+
+Mô hình bài báo gốc nằm trong các file `bai_goc_*.csv`. Trong `R5_TCF_v2_*.csv`, vài lượt được hai người cùng chạy (cột `nguon`); báo cáo lấy dòng xuất hiện trước.
+
+## Chạy lại
+
+**Huấn luyện TCF-Net.** Mở notebook `R4_*` trong `notebooks/chinh_thuc/` trên Kaggle, chọn GPU T4, thêm bộ ảnh Sethy làm Input rồi chọn Save & Run All. Đầu ra của notebook đã xóa cho gọn.
+
+**Mô hình bài báo gốc** (chỉ cần CPU):
 
 ```
 pip install -r requirements.txt
+python src/bai_bao_goc.py <thư_mục_bộ_Sethy> --chia cum --ban ngan
+python src/bai_bao_goc.py <thư_mục_bộ_Sethy> --chia loai_trung --ban day_du
 ```
 
+Đã chạy lại để kiểm tra: lệnh thứ hai ra 83,1 / 53,5, trùng với báo cáo; lệnh thứ nhất ra 79,0 trên ảnh rõ, lệch 0,1 điểm.
 
-## Thực nghiệm bổ sung (12/2026)
+`<thư_mục_bộ_Sethy>` là thư mục chứa 4 thư mục `Bacterialblight`, `Blast`, `Brownspot`, `Tungro`.
 
-| Nội dung | File | Kết quả |
-|---|---|---|
-| Ablation đặc trưng thủ công: chỉ MCLBP, chỉ Correlogram, cả hai (LinearSVC, 5 fold theo nhóm, 24 điều kiện suy giảm; chạy trên Colab CPU) | `notebooks/DoAn_ablation_MCLBP_Correlogram.ipynb` | `results/ablation_*.csv` (Bảng 4.11e của báo cáo) |
-| Xuất ONNX 5 mô hình (MobileNetV4-S, EfficientViT-B0, phần mạng TCF-MNv4-R, DeiT-Tiny, TinyViT-5M) | `tools/export_onnx.py` | file `.onnx` (không lưu trong repo) |
-| Đo độ trễ trên điện thoại thật bằng trình duyệt | `tools/do_tre_dien_thoai/` | `results/do_tre_dien_thoai.csv` (Bảng 4.14a) |
-| Demo chạy trên CPU laptop, không cần mạng (EfficientViT-B0 + RobustAug + ENH-lite, TCF-MNv4-lite-R, MobileNetV4-S + RobustAug; checkpoint fold 0, huấn luyện trộn Sethy + Paddy Doctor) | `demo/` | Xem `demo/HUONG_DAN.md` |
-
-## Chạy demo trên máy tính
-
-Demo Gradio chạy hoàn toàn trên CPU, kèm sẵn checkpoint và 4 ảnh mẫu từ tập kiểm tra.
-
-- Windows: cài Python 3.10–3.12, bấm đúp `demo/CHAY_DEMO.bat` (lần đầu tải khoảng 1 GB thư viện).
-- Hệ khác:
-
-```
-cd demo
-python -m venv .venv && . .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements_demo.txt
-python app.py
-```
-
-Trình duyệt mở `http://127.0.0.1:7860`. Mỗi ảnh mất khoảng 15–40 ms trên CPU laptop.
+**Demo.** Windows, Python 3.12–3.14: tải kho về, bấm đúp `demo_tcf_net/CHAY_DEMO.bat`. Lần đầu cần mạng để cài thư viện, các lần sau chạy không cần mạng. Mô hình trong demo là bản TCF-Net rút gọn (huấn luyện trộn Sethy và Paddy Doctor), dùng để minh họa, không phải mô hình cho các số liệu ở trên.

@@ -1,0 +1,17 @@
+DEMO TCF-NET
+
+LAN DAU (can mang)
+1. Giai nen toan bo thu muc nay ra, vi du vao Downloads. Khong chay ngay trong file zip.
+2. Bam dup CHAY_DEMO.bat, doi 5-15 phut. Trinh duyet se tu mo.
+
+CAC LAN SAU
+Bam dup CHAY_DEMO.bat. Khong can mang.
+Dong cua so den de tat demo. Trong luc demo, dung dong cua so do.
+
+CAC BUOC DEMO
+1. Bam anh mau "Dom nau 1": ca hai mo hinh nhan dung.
+2. Chon "Nhieu Gauss", muc 3: bai bao goc nham thanh tungro, TCF-Net van dung.
+3. Chon "Toi", muc 3: do tin cay thap, ung dung nhac chup lai.
+
+DU PHONG
+Mo Video_demo_du_phong.mp4 (33 giay).

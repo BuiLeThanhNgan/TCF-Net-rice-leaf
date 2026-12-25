@@ -1,3 +1,5 @@
+> **Đây là demo cũ, giữ lại để tham khảo.** Demo dùng khi bảo vệ nằm ở thư mục `../demo_tcf_net/`.
+
 # Ghi chú cho bản demo trong repo
 
 - 4 ảnh trong `anh_mau/` lấy từ bộ Rice Leaf Disease Image Samples (Sethy, Mendeley Data, DOI 10.17632/fwcj7stb8r.1, giấy phép CC BY 4.0), thuộc tập kiểm tra fold 0.
